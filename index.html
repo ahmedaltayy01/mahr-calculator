@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahr calculator</title>
+<meta name="description" content="A joke mahr calculator.">
+<meta property="og:title" content="Mahr calculator"><meta property="og:description" content="A joke mahr calculator.">
+<meta name="theme-color" content="#c20f5f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c20f5f'/%3E%3Cpath d='M5 10h22M16 6v19M10 26h12M8 10l-4 9h8zM24 10l-4 9h8z' stroke='%23ffbe2e' stroke-width='2.500' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--bg:#c20f5f;--on:#fff4e2;--panel:#ffbe2e;--ink:#3a0622;--chip:#fff3d6;--pick:#3a0622;--pickink:#fff3d6;--line:#3a062233;--slide:#c20f5f;--teal:#00a79d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#3d0522;--on:#fff4e2;--panel:#23061a;--ink:#ffe9c9;--chip:#3d1230;--pick:#ffbe2e;--pickink:#2a0618;--line:#ffe9c933;--slide:#ffbe2e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#3d0522;--on:#fff4e2;--panel:#23061a;--ink:#ffe9c9;--chip:#3d1230;--pick:#ffbe2e;--pickink:#2a0618;--line:#ffe9c933;--slide:#ffbe2e}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--on);font:500 17px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,"Baloo 2",cursive;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:27px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage{position:relative}
+.stage header{padding:20px 20px 0;text-align:center}
+h1{font-size:clamp(36px,9vw,52px)}
+.say{position:relative;margin:14px auto 0;width:min(92%,460px);min-height:74px;display:grid;place-items:center;text-align:center;background:#fff;color:#3a0622;border-radius:22px;padding:10px 18px;font-weight:700;font-size:18px;line-height:1.25}
+.say small{display:block;font-size:14px;font-weight:500}
+.scene{display:block;width:100%;height:auto;max-height:400px;margin-top:4px}
+#beam,#panL,#panR{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}#beam{transform-origin:300px 108px}
+.till{background:#3a0622;color:#ffbe2e;padding:14px 20px 18px;text-align:center}
+#who{color:#fff4e2}
+#total{display:block;font-weight:800;font-size:clamp(46px,13vw,76px);line-height:1.05;font-variant-numeric:tabular-nums}
+#verdict{font-family:Shrikhand,cursive;font-size:23px;color:#fff4e2;line-height:1.2}
+.till{container-type:inline-size}.cur{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px;font-weight:700;color:#fff4e2}.cur select{font:inherit;font-size:16px;min-height:46px;max-width:240px;border:2px solid #ffbe2e;border-radius:12px;background:#5c0c38;color:#fff4e2;padding:4px 10px}
+#note{margin:4px auto 0;max-width:42ch;color:#fff4e2}
+.herd{background:#ffbe2e;color:#3a0622;padding:12px 16px 10px;text-align:center;font-weight:700}
+#camels{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;min-height:42px}
+#camels svg{width:46px;height:38px}
+</style>
+<main class="app">
+<section class="stage">
+<header><h1>Mahr calculator</h1></header>
+<div class="say" aria-live="polite"><div><small>Auntie says</small><span id="say">Sit down and tell me what is wrong with them.</span></div></div>
+<svg class="scene" viewBox="0 0 600 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A big gold weighing scale on a wedding stage, with a sack of faults on one side and gold bars on the other">
+<defs>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#8f0846"/><stop offset=".5" stop-color="#e5308a"/><stop offset="1" stop-color="#a30a51"/></linearGradient>
+<linearGradient id="gt" x2="0" y2="1"><stop offset="0" stop-color="#ffd970"/><stop offset="1" stop-color="#e79a12"/></linearGradient>
+<symbol id="camel" viewBox="0 0 66 54"><g fill="#a65a1a"><rect x="17" y="30" width="4.5" height="22" rx="2"/><rect x="41" y="30" width="4.5" height="22" rx="2"/></g><path d="M12 27C12 19 20 20 25 15C28 7 36 7 39 15C43 19 47 22 50 22C54 21 53 16 53 10C53 5 60 4 63 8L65 12L63 14L58 14C60 26 56 35 47 36L18 36C13 35 12 31 12 27Z" fill="#c97a2b"/><g fill="#c97a2b"><rect x="24" y="32" width="4.5" height="20" rx="2"/><rect x="47" y="30" width="4.5" height="22" rx="2"/></g><path d="M25 15C28 7 36 7 39 15L42 27L22 27Z" fill="#c20f5f"/><path d="M22 27H42" stroke="#00a79d" stroke-width="3"/><path d="M13 26L8 36" stroke="#a65a1a" stroke-width="2.5" stroke-linecap="round"/><circle cx="59" cy="8.500" r="1.300" fill="#3a0622"/></symbol>
+</defs>
+<rect width="600" height="330" fill="#7a063b"/>
+<g fill="url(#gd)"><path d="M0 0H130C120 120 80 210 24 330H0Z"/><path d="M600 0H470C480 120 520 210 576 330H600Z"/></g>
+<path d="M150 330V120C150 50 220 14 300 14S450 50 450 120V330Z" fill="url(#gt)"/>
+<path d="M172 330V126C172 66 232 38 300 38S428 66 428 126V330Z" fill="#c20f5f"/>
+<g fill="none" stroke-linecap="round" stroke-width="15"><path d="M0 8Q75 78 150 8T300 8T450 8T600 8" stroke="none"/><path d="M0 6Q75 80 150 6Q225 50 300 6Q375 50 450 6Q525 80 600 6" stroke="#ffbe2e" stroke-dasharray="0 17"/><path d="M0 -10Q75 52 150 -10M450 -10Q525 52 600 -10" stroke="#ff7a1a" stroke-dasharray="0 17"/></g>
+<g fill="url(#gt)"><path d="M292 96H308L312 282H288Z"/><path d="M240 296Q244 274 300 274T360 296Z"/><circle cx="300" cy="88" r="15"/></g>
+<g id="beam"><path d="M176 104Q240 92 300 104T424 104L424 112Q360 116 300 116T176 112Z" fill="#ffd970"/><circle cx="300" cy="108" r="9" fill="#c20f5f"/></g>
+<g id="panL"><path d="M178 108L140 206M178 108L216 206" stroke="#ffd970" stroke-width="3"/><path d="M156 204C140 180 150 160 170 156L166 144H190L186 156C206 160 216 180 200 204Z" fill="#8a4b20"/><path d="M165 156H191" stroke="#ffbe2e" stroke-width="5"/><text x="178" y="190" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#fff4e2">faults</text><path d="M130 204H226Q214 232 178 232T130 204Z" fill="url(#gt)"/></g>
+<g id="panR"><path d="M422 108L384 206M422 108L460 206" stroke="#ffd970" stroke-width="3"/><g fill="#ffe08a" stroke="#c07a08" stroke-width="2.500"><path d="M384 204L390 186H418L424 204ZM422 204L428 186H454L460 204ZM403 186L409 168H437L443 186Z"/></g><path d="M374 204H470Q458 232 422 232T374 204Z" fill="url(#gt)"/></g>
+<path d="M60 296H540L560 330H40Z" fill="#5a2a10"/><path d="M60 296H540L543 302H57Z" fill="#a65a1a"/>
+<g><path d="M408 300L420 250H494L506 300Z" fill="#e9e2d6"/><rect x="428" y="256" width="58" height="16" rx="3" fill="#00857f"/><g fill="#c20f5f"><rect x="426" y="278" width="12" height="7" rx="2"/><rect x="443" y="278" width="12" height="7" rx="2"/><rect x="460" y="278" width="12" height="7" rx="2"/><rect x="477" y="278" width="12" height="7" rx="2"/><rect x="424" y="289" width="13" height="7" rx="2"/><rect x="443" y="289" width="29" height="7" rx="2"/><rect x="478" y="289" width="13" height="7" rx="2"/></g></g>
+<g><path d="M104 262H152L146 298H110Z" fill="#fff"/><path d="M152 268Q172 270 148 288" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="128" cy="262" rx="24" ry="5" fill="#a65a1a"/><path d="M118 250Q112 240 120 232M136 250Q130 240 138 230" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+</svg>
+<div class="till"><span id="who"></span><strong id="total">£0</strong><div id="verdict"></div><p id="note"></p><div class="cur"><label for="cur">Currency</label><select id="cur"></select></div></div>
+<div class="herd"><div id="camels" aria-hidden="true"></div><div id="herdline"></div></div>
+</section>
+
+<style>
+.desk{background:var(--panel);color:var(--ink);padding:26px 20px 34px;display:grid;gap:30px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.desk h2+*{margin-top:12px}
+.name{display:grid;gap:4px;font-weight:700}
+.name input{min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--chip);padding:4px 14px;width:100%}
+.b{min-height:46px;border:2px solid var(--ink);border-radius:999px;background:var(--chip);padding:5px 16px;font-weight:700;line-height:1.2;text-align:left}
+.b{max-width:100%}.b small{font-size:14px;font-weight:500;margin-left:5px;white-space:nowrap}
+.b[aria-pressed=true]{background:var(--pick);color:var(--pickink);border-color:var(--pick)}
+.b:active{transform:translateY(2px)}
+.sl{display:grid;gap:2px;padding-block:8px;border-top:2px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.sl output{font-weight:800;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--slide)}
+.haggle{border:0;background:#c20f5f;color:#fff;font-size:21px;font-weight:800;min-height:60px;border-radius:16px;width:100%;padding:8px 16px}
+.haggle:disabled{background:#6d5560;cursor:default}
+#hline{margin:8px 0 0;min-height:1.5em}
+</style>
+<section class="desk">
+<div>
+<h2>Who is it for?</h2>
+<div class="name"><label for="name">Their name</label><input id="name" type="text" maxlength="28" placeholder="Your cousin" autocomplete="off"></div>
+<div class="row" id="side" style="margin-top:10px"></div>
+<div class="row" id="presets" style="margin-top:10px"></div>
+</div>
+<div><h2>About them</h2><div id="sliders"></div></div>
+<div><h2>Job</h2><div class="row" id="job"></div></div>
+<div><h2>Cooking</h2><div class="row" id="cook"></div></div>
+<div><h2>Bad habits</h2><div class="row" id="bad"></div></div>
+<div><h2>Good qualities</h2><div class="row" id="good"></div></div>
+<div><h2>Discount</h2><div><button class="haggle" id="haggle">Ask for a discount</button><p id="hline"></p></div></div>
+</section>
+</main>
+
+<style>
+.bill{background:#fff;color:#2b0a1c;padding:36px 20px 40px}
+.bill>div{max-width:760px;margin:auto}
+.bill ul{list-style:none;margin:16px 0;padding:0}
+.bill li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:2px dotted #2b0a1c44}
+.bill li b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.bill li.off b{color:#00736c}
+.bill li.sum{font-size:25px;font-weight:800;border-bottom:0;border-top:3px solid #2b0a1c;margin-top:4px}
+#swap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 20px;margin:12px 0 24px}
+#swap b{display:block;font-size:34px;line-height:1.1;font-weight:800;color:#c20f5f}
+.bill .b{background:#c20f5f;color:#fff;border-color:#c20f5f;padding-inline:24px}
+#copied{display:block;margin-top:10px;overflow-wrap:anywhere;user-select:all}
+footer{padding:28px 20px 40px;text-align:center}footer p{max-width:60ch;margin:0 auto 8px}footer a{color:inherit}
+.bar{position:sticky;bottom:0;z-index:2;background:#3a0622;color:#fff4e2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 16px;line-height:1.2;font-size:15px}
+.bar b{flex:none;color:#ffbe2e;font-size:25px;white-space:nowrap}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage{position:sticky;top:0;align-self:start}.desk{padding:32px 36px}.bar{display:none}.scene{max-height:300px}#total{font-size:64px}#camels svg{width:36px;height:30px}#camels{min-height:32px}}
+</style>
+<section class="bill"><div>
+<h2>Bill</h2>
+<ul id="items"></ul>
+<h2>You could also pay with</h2>
+<div id="swap"></div>
+<button class="b" id="copy">Copy the result</button>
+<span id="copied" role="status"></span>
+</div></section>
+<footer><p>This is a joke and every price is made up. A real mahr is whatever the bride agrees to, and it can be as simple as an iron ring (<a href="https://sunnah.com/bukhari:5150">Sahih al-Bukhari 5150</a>).</p><p>Exchange rates are approximate, from 24 December 2026.</p></footer>
+<div class="bar" aria-hidden="true"><span id="barsay"></span><b id="bartotal"></b></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),CUR=[['GBP','£',1,'British pound'],['USD','$',1.277,'US dollar'],['EUR','€',1.195,'Euro'],['CAD','C$',1.833,'Canadian dollar'],['AUD','A$',1.958,'Australian dollar'],['SAR','SAR ',4.79,'Saudi riyal'],['AED','AED ',4.691,'UAE dirham'],['QAR','QAR ',4.649,'Qatari riyal'],['KWD','KWD ',.398,'Kuwaiti dinar'],['SOS','SOS ',728,'Somali shilling'],['KES','KES ',166.1,'Kenyan shilling'],['PKR','Rs ',353.1,'Pakistani rupee'],['INR','₹',118.6,'Indian rupee'],['BDT','Tk ',159.7,'Bangladeshi taka'],['TRY','TL ',65.95,'Turkish lira'],['EGP','EGP ',68.83,'Egyptian pound'],['MAD','MAD ',13.16,'Moroccan dirham'],['NGN','NGN ',1786,'Nigerian naira'],['ZAR','R ',22.67,'South African rand'],['MYR','RM ',5.303,'Malaysian ringgit'],['IDR','Rp ',23544,'Indonesian rupiah'],['SEK','SEK ',13.39,'Swedish krona']];
+let C=CUR[0];
+// prices are kept in pounds; conv turns one into the chosen currency, rounded so it reads cleanly
+const conv=n=>{const q=C[2]>5000?10000:C[2]>400?1000:C[2]>40?50:1;return Math.round(n*C[2]/q)*q};
+const show=n=>C[1]+Math.abs(n).toLocaleString('en-GB'),gbp=n=>show(conv(n));
+const pickTier=(v,t)=>t.find(x=>v<x[0])[1],INF=Infinity;
+const SL=[
+ {id:'kg',n:'Weight',min:40,max:250,step:1,u:v=>v+' kg',bill:v=>`${v} kg, charged by the kilo`,p:v=>v*40+Math.max(0,v-80)*80+Math.max(0,v-140)*180,
+  t:[[60,'There is barely anything here to invoice.'],[90,'That is a normal size, so I cannot add much.'],[130,'Now that is a healthy appetite, and I charge by the kilo.'],[180,'Mashallah, nobody is going to run off with this one.'],[225,'We are going to need a second sofa.'],[INF,'The lift has a weight limit, so the wedding is on the ground floor.']]},
+ {id:'db',n:'Snoring',min:0,max:120,step:1,u:v=>v+' dB',bill:v=>`Snoring at ${v} decibels`,p:v=>Math.max(0,v-20)*70,
+  t:[[25,'They make no noise at all, so check they are still breathing.'],[60,'That is about as loud as my fridge.'],[95,'That is the sound of a lorry reversing.'],[INF,'The neighbours have moved out, and they were in the next town.']]},
+ {id:'wash',n:'Last shower',min:0,max:30,step:1,u:v=>v==0?'today':v==1?'yesterday':v+' days ago',bill:v=>v==0?'Showered today':v==1?'Last showered yesterday':`Last showered ${v} days ago`,p:v=>v*380,
+  t:[[1,'I cannot charge extra for clean.'],[5,'The houseplants have started to wilt.'],[14,'The smoke alarm went off and there was no smoke.'],[24,'The smell has started getting its own post.'],[INF,'The council has put a fence around them.']]},
+ {id:'bed',n:'Hours in bed per day',min:4,max:23,step:1,u:v=>v+' hours',bill:v=>`${v} hours a day in bed`,p:v=>Math.max(0,v-7)*420,
+  t:[[8,'They get up early, which is no use to me.'],[12,'They said ten more minutes, and that was in March.'],[18,'The mattress has their shape in it, so you have to take that too.'],[INF,'We will have to carry the bed to the wedding with them in it.']]},
+ {id:'late',n:'Late to everything by',min:0,max:300,step:5,u:v=>v+' min',bill:v=>`${v} minutes late to everything`,p:v=>v*22,
+  t:[[5,'Nobody comes to a wedding on time, so something is wrong with them.'],[60,'They said they were five minutes away while they were in the shower.'],[180,'They will arrive in time for the leftovers.'],[INF,'They missed their own nikah and asked if there was any food left.']]}
+];
+const JOB=[['Doctor',-12000,'I already have eleven doctors in this family, so that is a discount.'],['Normal job',0,'They have a job and pay their bills, so I have nothing to say.'],['Between jobs since 2016',7000,'They have had ten years of rest, so they should have plenty of energy.'],['Waiting for crypto to recover',9500,'They say it is coming back any day now, so I am adding {x}.'],['Has a podcast',14000,'They will talk for three hours and call it an episode.']];
+const COOK=[['Trained chef',-5000,'If they can cook then I have nothing to complain about.'],['Makes decent rice',0,'The rice is fine, so there is no charge.'],['Burns pasta',2500,'They managed to burn pasta while it was under water.'],['Set fire to cereal',6000,'I still do not know how they did it, because cereal is cold.'],['Known to the fire brigade',11000,'The firemen come round so often that they know where the cups are.']];
+const BAD=[['Chews like a horse',1800,'I heard lunch from the car park.'],['Cuts toenails in the living room',3200,'One of them landed in my tea, so that is {x}.'],['Farts, then blames the baby',4100,'There was no baby in the room, so that is {x}.'],['Sends 9 minute voice notes',2600,'I am still listening to one from Ramadan.'],['Holes in every sock',1500,'They took their shoes off at my door and I met all ten toes.'],['Microwaves fish at work',2900,'Three people have resigned and the fourth works from home now.'],['Vanishes when the bill comes',3700,'They have been in the toilet since dessert.'],['Claps when the plane lands',1200,'They also stand up while it is still moving.'],['Bites ice cream',2200,'They bite it with their front teeth and I had to look away.'],['Lives on 1% battery',900,'They borrowed my charger in 2019 and I never saw it again.'],['Parks across two spaces',2400,'They took two spaces and part of a hedge.'],['Cries at car adverts',1100,'It was an advert for a used Skoda and they needed the day off.'],['Never replaces the toilet roll',3300,'They leave one square on the roll and say it is not finished.'],['Says "let me be honest" then lies',2700,'They told me they were nearly here and I could hear the kettle.']];
+const GOOD=[['Kind and patient',-4000,'You cannot have a proper argument with a patient person, so {x} off.'],['Goes to the gym',-3000,'I charge by the kilo and they are getting rid of kilos, so {x} off.'],['Has a degree',-2500,'Everyone at this wedding has a degree and none of them can fix my printer.'],['Owns a house',-6500,'If they own a house then nobody has to live with my sister.'],['Beautiful smile',-2000,'I looked for something wrong with the teeth and found nothing.'],['Replies straight away',-1800,'If they reply that fast then they have nobody else to talk to.']];
+const HAG=['You asked for a discount, so I have added 12%.','Your uncle has got involved, so that is another 12%.','She has rung her sister and put her on speaker.','The sister heard everything and wants 12% more.','She has found the laminated price list in her handbag.','Somebody\'s grandfather has woken up, and he is furious.','The hall is booked until eleven, so she has plenty of time.','It has gone up one last time and Auntie has gone to get her coat.'];
+const START=()=>({name:'',he:0,v:{kg:118,db:74,wash:4,bed:11,late:45},job:2,cook:2,bad:[1,3],good:[],hag:0});
+let S=START(),line='Sit down and tell me what is wrong with them.';
+
+const btn=(k,i,a)=>`<button class="b" data-k="${k}" data-i="${i}">${a[0]} <small data-p="${a[1]}"></small></button>`;
+$('side').innerHTML=['A bride','A groom'].map((t,i)=>`<button class="b" data-k="he" data-i="${i}">${t}</button>`).join('');
+$('presets').innerHTML=['Pick someone at random','Total disaster','Perfect person','Start again'].map((t,i)=>`<button class="b" data-k="pre" data-i="${i}">${t}</button>`).join('');
+$('sliders').innerHTML=SL.map(s=>`<div class="sl"><label for="${s.id}"><span>${s.n}</span><output id="${s.id}-o" for="${s.id}"></output></label><input type="range" id="${s.id}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`).join('');
+$('job').innerHTML=JOB.map((a,i)=>btn('job',i,a)).join('');
+$('cook').innerHTML=COOK.map((a,i)=>btn('cook',i,a)).join('');
+$('bad').innerHTML=BAD.map((a,i)=>btn('bad',i,a)).join('');
+$('good').innerHTML=GOOD.map((a,i)=>btn('good',i,a)).join('');
+
+const who=()=>S.name.trim()||'Your cousin';
+function bill(){
+ const L=[['Turning up',5000]];
+ for(const s of SL)L.push([s.bill(S.v[s.id]),s.p(S.v[s.id])]);
+ L.push([JOB[S.job][0],JOB[S.job][1]],[COOK[S.cook][0],COOK[S.cook][1]]);
+ const f=S.bad.map(i=>BAD[i]);f.forEach(a=>L.push([a[0],a[1]]));
+ const ft=f.reduce((t,a)=>t+a[1],0);if(ft)L.push(['VAT (Very Annoying Traits) at 20%',Math.round(ft*.2)]);
+ S.good.forEach(i=>L.push([GOOD[i][0],GOOD[i][1]]));
+ L.push(['Parking for 14 cousins',112],['Auntie\'s fee',250]);
+ const sub=L.reduce((t,a)=>t+a[1],0);
+ if(S.hag)L.push([`Asked for a discount ${S.hag==1?'once':S.hag+' times'}`,Math.round(Math.max(Math.abs(sub),5000)*(1.12**S.hag-1))]);
+ const base=L.reduce((t,a)=>t+a[1],0);L.forEach(a=>a[1]=conv(a[1]));
+ return {L,base,total:L.reduce((t,a)=>t+a[1],0)};
+}
+const verdict=t=>pickTier(t,[[0,'Too perfect'],[15000,'Cheap'],[35000,'A bit annoying'],[60000,'Hard work'],[95000,'Very hard work'],[130000,'A lot to deal with'],[INF,'The worst person we have ever had in here']]);
+function draw(){
+ const {L,base,total}=bill(),amt=show(total)+(total<0?' refund':''),n=Math.max(0,Math.floor(base/1500)),c=x=>Math.max(0,Math.floor(base/x)).toLocaleString('en-GB');
+ $('who').textContent=(S.he?'To get rid of ':'To marry ')+(S.name.trim()||'your cousin');
+ $('total').textContent=$('bartotal').textContent=(total<0?'−':'')+show(total);
+ const len=$('total').textContent.length;$('total').style.fontSize=len>9?`min(64px,${(150/len).toFixed(1)}cqi)`:'';$('bartotal').style.fontSize=len>11?'17px':'';
+ document.querySelectorAll('[data-p]').forEach(e=>{const v=+e.dataset.p;e.textContent=v>0?'+'+gbp(v):v<0?gbp(v)+' off':'no charge'});$('cur').value=C[0];
+ $('verdict').textContent=verdict(base);
+ $('note').textContent=total<0?'The family has to pay you, because nobody trusts a person with no faults.':S.he?'He has to pay this for anyone to take him.':'The groom has until Friday to find the money.';
+ $('camels').innerHTML='<svg><use href="#camel"/></svg>'.repeat(Math.min(n,18));
+ $('herdline').textContent=n==0?'No camels':n>18?`and ${n-18} more camels outside`:n==1?'1 camel':n+' camels';
+ $('items').innerHTML=L.map(a=>`<li class="${a[1]<0?'off':''}"><span>${a[0]}</span><b>${show(a[1])}${a[1]<0?' off':''}</b></li>`).join('')+`<li class="sum"><span>Total</span><b>${amt}</b></li>`;
+ $('swap').innerHTML=[[c(1500),'camels'],[c(180),'goats'],[c(1100),'2004 Toyota Corollas'],[c(4),'biscuit tins with sewing kits inside']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+ for(const s of SL){$(s.id).value=S.v[s.id];$(s.id+'-o').textContent=s.u(S.v[s.id])}
+ if($('name').value!==S.name)$('name').value=S.name;
+ document.querySelectorAll('.b[data-k]').forEach(b=>{const k=b.dataset.k,i=+b.dataset.i;if(k!=='pre')b.setAttribute('aria-pressed',Array.isArray(S[k])?S[k].includes(i):S[k]===i)});
+ $('haggle').disabled=S.hag>=HAG.length;$('haggle').textContent=S.hag>=HAG.length?'No more discounts':S.hag?'Ask again':'Ask for a discount';
+ $('hline').textContent=S.hag?HAG[S.hag-1]:'';
+ $('say').textContent=$('barsay').textContent=line;
+ // the heavier the faults, the further the left pan drops
+ const a=Math.max(-13,Math.min(13,(35000-base)/5000)),dy=Math.sin(a*Math.PI/180)*122;
+ $('beam').style.transform=`rotate(${a}deg)`;$('panL').style.transform=`translateY(${-dy}px)`;$('panR').style.transform=`translateY(${dy}px)`;
+}
+function react(t){line=t;draw()}
+$('cur').innerHTML=CUR.map(c=>`<option value="${c[0]}">${c[3]} (${c[0]})</option>`).join('');
+const setCur=k=>{C=CUR.find(c=>c[0]===k)||CUR[0]};
+$('cur').addEventListener('change',e=>{setCur(e.target.value);try{localStorage.setItem('mahr-cur',C[0])}catch{}
+ react(C[2]>400?'I like this one because it has more zeros.':C[2]>40?'The number looks bigger this way, so I prefer it.':C[2]<.9?'The number got smaller and I do not like it.':C[0]==='GBP'?'Pounds are fine, but put them in an envelope.':'That is fine as long as it is cash.')});
+const rnd=n=>Math.floor(Math.random()*n),some=(n,p)=>[...Array(n).keys()].filter(()=>Math.random()<p);
+const PRE=[
+ ()=>{S={...S,v:Object.fromEntries(SL.map(s=>[s.id,s.min+s.step*rnd((s.max-s.min)/s.step+1)])),job:rnd(5),cook:rnd(5),bad:some(BAD.length,.35),good:some(GOOD.length,.2),hag:0};react(['I know this one, and I know the mother as well.','We found this one asleep under the coats.','This one was already here when we hired the hall.','They said they were with the caterers but I am pricing them anyway.'][rnd(4)])},
+ ()=>{S={...S,v:Object.fromEntries(SL.map(s=>[s.id,s.max])),job:4,cook:4,bad:[...BAD.keys()],good:[],hag:0};react('I have been doing this for forty years and I have never seen one this bad.')},
+ ()=>{S={...S,v:{kg:65,db:0,wash:0,bed:7,late:0},job:0,cook:0,bad:[],good:[...GOOD.keys()],hag:0};react('I cannot find a single fault, so I do not trust them.')},
+ ()=>{S=START();react('Sit down and tell me what is wrong with them.')}
+];
+document.addEventListener('click',e=>{const b=e.target.closest('.b[data-k]');if(!b)return;const k=b.dataset.k,i=+b.dataset.i;
+ if(k==='pre')return PRE[i]();
+ if(k==='he'){S.he=i;return react(i?'If it is a groom then he is the one paying.':'If it is a bride then tell me what is wrong with her.')}
+ const T={job:JOB,cook:COOK,bad:BAD,good:GOOD}[k][i];
+ if(Array.isArray(S[k])){if(S[k].includes(i)){S[k]=S[k].filter(x=>x!==i);return react(k==='bad'?'If they have stopped doing that then I have to take it off.':'I am glad that one was not true.')}S[k]=[...S[k],i]}else S[k]=i;
+ react(T[2].replace('{x}',gbp(T[1])))});
+for(const s of SL)$(s.id).addEventListener('input',e=>{const v=S.v[s.id]=+e.target.value,j=s.t.findIndex(x=>v<x[0]);react(s.t[j][1])});
+$('name').addEventListener('input',e=>{S.name=e.target.value;draw()});
+$('haggle').addEventListener('click',()=>{if(S.hag<HAG.length){S.hag++;react(HAG[S.hag-1])}});
+$('copy').addEventListener('click',async()=>{const {total,base}=bill(),t=`${who()} has been priced at ${total<0?'a '+show(total)+' refund':show(total)+(k=>k?` (${k} camel${k==1?'':'s'})`:'')(Math.floor(base/1500))} by the Mahr calculator. Verdict: ${verdict(base)}${/[.]$/.test(verdict(base))?'':'.'} Auntie says: "${line}"`;
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch{$('copied').textContent=t}});
+try{setCur(localStorage.getItem('mahr-cur')||({US:'USD',CA:'CAD',AU:'AUD',SA:'SAR',AE:'AED',QA:'QAR',KW:'KWD',SO:'SOS',KE:'KES',PK:'PKR',IN:'INR',BD:'BDT',TR:'TRY',EG:'EGP',MA:'MAD',NG:'NGN',ZA:'ZAR',MY:'MYR',ID:'IDR',SE:'SEK',DE:'EUR',FR:'EUR',NL:'EUR',BE:'EUR',ES:'EUR',IT:'EUR',IE:'EUR'})[(navigator.language||'').split('-')[1]])}catch{}
+draw();
+}
+</script>
+</body>
+</html>
